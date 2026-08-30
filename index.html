@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concept Contacts — Quantify What You Actually Know</title>
+<meta name="description" content="Concept Contacts tracks the concepts you acquire, measures what you retain, and surfaces what you actually use — a quantified ledger for your mind.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<!-- HEADER SECTION START -->
+<header class="site-header" id="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top" aria-label="Concept Contacts home">
+      <svg class="logo-mark" width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
+        <circle cx="6" cy="24" r="3.4" fill="#12160f"/>
+        <circle cx="15" cy="6" r="3.4" fill="#45c928"/>
+        <circle cx="24" cy="24" r="3.4" fill="#aae11e"/>
+        <path d="M8.5 21.5L13 9M17 9L21.5 21.5" stroke="#12160f" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="logo-text">Concept Contacts</span>
+    </a>
+
+    <nav class="main-nav" id="main-nav" aria-label="Primary">
+      <a href="#ledgers">Framework</a>
+      <a href="#how">How It Works</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="header-actions">
+      <a class="btn btn--primary btn--small" href="#beta">Join the Beta</a>
+      <button class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<!-- HEADER SECTION END -->
+
+<main id="top">
+
+  <!-- HERO SECTION START -->
+  <section class="hero" id="hero">
+    <canvas id="network-canvas" aria-hidden="true"></canvas>
+    <div class="wrap hero-inner">
+      <p class="eyebrow">A quantified instrument for your mind</p>
+      <h1>Quantify what<br>you actually know.</h1>
+      <p class="hero-sub">Concept Contacts logs every idea you deliberately acquire, tests how much of it survives without a prompt, and flags which concepts you actually put to work. Stop guessing at your own understanding — measure it.</p>
+      <div class="hero-cta">
+        <a href="#beta" class="btn btn--primary">Join the Beta</a>
+        <a href="#ledgers" class="btn btn--ghost">See the Method ↓</a>
+      </div>
+    </div>
+
+    <div class="console-bar" aria-label="Live aggregate statistics">
+      <div class="wrap console-inner">
+        <div class="console-stat">
+          <span class="console-num" data-target="128402" data-suffix="">0</span>
+          <span class="console-label">Concepts logged, all users</span>
+        </div>
+        <div class="console-stat">
+          <span class="console-num" data-target="61" data-suffix="%">0</span>
+          <span class="console-label">Average retention index</span>
+        </div>
+        <div class="console-stat">
+          <span class="console-num" data-target="3940" data-suffix="">0</span>
+          <span class="console-label">Active recall events / day</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- HERO SECTION END -->
+
+  <!-- PROBLEM SECTION START -->
+  <section class="section problem reveal" id="problem">
+    <div class="wrap problem-grid">
+      <h2>The gap between exposure and understanding</h2>
+      <div class="problem-copy">
+        <p>You've watched the lecture, highlighted the chapter, and saved the article to a folder you'll never reopen. Exposure feels like progress. But research on the forgetting curve suggests most of what enters your working memory is gone within 48 hours — and what remains rarely surfaces when it actually matters.</p>
+        <p>Concept Contacts closes that gap. Instead of a vague sense that you "learned that once," you get a measured, honest account of what you've captured, what you've kept, and what you've actually used — three separate ledgers, tracked continuously.</p>
+      </div>
+    </div>
+  </section>
+  <!-- PROBLEM SECTION END -->
+
+  <!-- LEDGERS / FRAMEWORK SECTION START -->
+  <section class="section ledgers" id="ledgers">
+    <div class="wrap">
+      <p class="eyebrow">The framework</p>
+      <h2>Three ledgers, one honest account</h2>
+      <p class="section-lede">Every concept you track moves through three independent measurements. None of them are guesses — each is derived from data you generate as you use the tool.</p>
+
+      <div class="ledger-grid">
+
+        <article class="ledger-card reveal">
+          <span class="ledger-index">01</span>
+          <h3>Acquisition Ledger</h3>
+          <p>Every concept you deliberately capture — from a lecture, a paper, a conversation, a book — gets an entry: source, context, and a one-line definition written in your own words, not the author's.</p>
+          <div class="ledger-metric">
+            <span class="ledger-metric-num" data-target="1842" data-suffix="">0</span>
+            <span class="ledger-metric-label">lifetime entries · sample profile</span>
+          </div>
+        </article>
+
+        <article class="ledger-card reveal">
+          <span class="ledger-index">02</span>
+          <h3>Retention Ledger</h3>
+          <p>Short, spaced retrieval checks estimate how much of each concept survives without a prompt. The balance rises on correct recall and decays on a schedule modeled on the forgetting curve.</p>
+          <div class="ledger-metric">
+            <span class="ledger-metric-num" data-target="64" data-suffix="%">0</span>
+            <span class="ledger-metric-label">retention index · sample profile</span>
+          </div>
+        </article>
+
+        <article class="ledger-card reveal">
+          <span class="ledger-index">03</span>
+          <h3>Application Ledger</h3>
+          <p>Concepts you cite, apply, teach, or build with in real work get flagged as active. This ledger tracks not what you know in theory, but what you actually reach for.</p>
+          <div class="ledger-metric">
+            <span class="ledger-metric-num" data-target="41" data-suffix="">0</span>
+            <span class="ledger-metric-label">applications this month · sample profile</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+  <!-- LEDGERS / FRAMEWORK SECTION END -->
+
+  <!-- HOW IT WORKS SECTION START -->
+  <section class="section how" id="how">
+    <div class="wrap">
+      <p class="eyebrow">The loop</p>
+      <h2>How it works</h2>
+      <p class="section-lede">A short, repeatable cycle runs behind every concept in your ledger. It takes seconds per concept and compounds over months.</p>
+
+      <div class="timeline" id="timeline">
+        <div class="timeline-track"><div class="timeline-fill" id="timeline-fill"></div></div>
+
+        <div class="timeline-step" data-step="0">
+          <span class="step-num">1</span>
+          <h3>Capture</h3>
+          <p>Log a concept the moment it lands — a definition, its source, and a starting confidence score.</p>
+        </div>
+        <div class="timeline-step" data-step="1">
+          <span class="step-num">2</span>
+          <h3>Quiz</h3>
+          <p>Spaced micro-quizzes surface the concept again shortly before you'd naturally forget it.</p>
+        </div>
+        <div class="timeline-step" data-step="2">
+          <span class="step-num">3</span>
+          <h3>Reinforce</h3>
+          <p>Correct recalls strengthen the ledger balance; misses schedule a closer follow-up automatically.</p>
+        </div>
+        <div class="timeline-step" data-step="3">
+          <span class="step-num">4</span>
+          <h3>Track</h3>
+          <p>Dashboards show acquisition, retention and application side by side, updated in real time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- HOW IT WORKS SECTION END -->
+
+  <!-- DASHBOARD PREVIEW SECTION START -->
+  <section class="section dashboard-section" id="dashboard">
+    <div class="wrap">
+      <p class="eyebrow">Inside the tool</p>
+      <h2>Your mind, read out like an instrument</h2>
+      <p class="section-lede">A live preview of a sample ledger — every number here updates continuously from real usage inside the product.</p>
+
+      <div class="dashboard-panel reveal">
+        <div class="dashboard-header">
+          <div class="dashboard-user">
+            <span class="avatar" aria-hidden="true">AR</span>
+            <div>
+              <strong>Ada R.</strong>
+              <span>Product Designer · 312-day streak</span>
+            </div>
+          </div>
+          <span class="dashboard-tag">Live ledger</span>
+        </div>
+
+        <div class="dashboard-metrics">
+          <div class="ring-stat">
+            <svg viewBox="0 0 120 120" class="ring" aria-hidden="true">
+              <circle cx="60" cy="60" r="50" class="ring-track"/>
+              <circle cx="60" cy="60" r="50" class="ring-value" data-percent="81"/>
+            </svg>
+            <div class="ring-label">
+              <span class="ring-num" data-target="812" data-suffix="">0</span>
+              <span>Concepts logged</span>
+            </div>
+          </div>
+          <div class="ring-stat">
+            <svg viewBox="0 0 120 120" class="ring" aria-hidden="true">
+              <circle cx="60" cy="60" r="50" class="ring-track"/>
+              <circle cx="60" cy="60" r="50" class="ring-value" data-percent="64"/>
+            </svg>
+            <div class="ring-label">
+              <span class="ring-num" data-target="64" data-suffix="%">0</span>
+              <span>Retention index</span>
+            </div>
+          </div>
+          <div class="ring-stat">
+            <svg viewBox="0 0 120 120" class="ring" aria-hidden="true">
+              <circle cx="60" cy="60" r="50" class="ring-track"/>
+              <circle cx="60" cy="60" r="50" class="ring-value" data-percent="70"/>
+            </svg>
+            <div class="ring-label">
+              <span class="ring-num" data-target="41" data-suffix="">0</span>
+              <span>Applications / week</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dashboard-bars">
+          <h4>Retention by domain</h4>
+          <div class="bar-row">
+            <span class="bar-label">Design Systems</span>
+            <div class="bar-track"><div class="bar-fill" data-percent="88"></div></div>
+            <span class="bar-value">88%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Behavioral Economics</span>
+            <div class="bar-track"><div class="bar-fill" data-percent="73"></div></div>
+            <span class="bar-value">73%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Philosophy of Mind</span>
+            <div class="bar-track"><div class="bar-fill" data-percent="57"></div></div>
+            <span class="bar-value">57%</span>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">Statistics</span>
+            <div class="bar-track"><div class="bar-fill" data-percent="42"></div></div>
+            <span class="bar-value">42%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- DASHBOARD PREVIEW SECTION END -->
+
+  <!-- METHODOLOGY SECTION START -->
+  <section class="section method" id="method">
+    <div class="wrap method-grid">
+      <div class="method-copy">
+        <p class="eyebrow">The science</p>
+        <h2>Built on retrieval practice, not vibes</h2>
+        <p>Concept Contacts is a working implementation of two well-established findings in cognitive psychology: Ebbinghaus's forgetting curve, which shows that recall drops sharply and predictably without reinforcement, and the testing effect, which shows that actively retrieving a memory strengthens it far more than re-reading it.</p>
+        <p>Every ledger balance is a computed figure, not a rating you assign yourself: the Retention Index is a weighted correct-recall rate across scheduled intervals, decayed by elapsed time since last successful retrieval. Nothing about the score is arbitrary, and nothing about it is static.</p>
+      </div>
+      <div class="method-formula reveal" aria-hidden="true">
+        <p class="formula-label">Retention Index</p>
+        <p class="formula">R = Σ (wᵢ · cᵢ) · e^(–t / s)</p>
+        <ul class="formula-key">
+          <li><span>wᵢ</span> weight of interval i</li>
+          <li><span>cᵢ</span> correct recall at interval i</li>
+          <li><span>t</span> time since last recall</li>
+          <li><span>s</span> concept-specific stability</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <!-- METHODOLOGY SECTION END -->
+
+  <!-- WHO ITS FOR SECTION START -->
+  <section class="section audience" id="audience">
+    <div class="wrap">
+      <p class="eyebrow">Built for</p>
+      <h2>Anyone who needs to know what they actually know</h2>
+      <div class="audience-grid">
+        <article class="audience-card reveal">
+          <h3>Students</h3>
+          <p>Turn cramming into scheduled, measurable retention — and walk into exams with a real number instead of a hope.</p>
+        </article>
+        <article class="audience-card reveal">
+          <h3>Researchers &amp; Professionals</h3>
+          <p>Track the literature and frameworks you consume, and see which ones actually inform your output versus sit in a notes app.</p>
+        </article>
+        <article class="audience-card reveal">
+          <h3>Lifelong Learners</h3>
+          <p>Courses, books, podcasts, lectures — log them all in one ledger and finally see the compounding return on curiosity.</p>
+        </article>
+        <article class="audience-card reveal">
+          <h3>Teams &amp; Orgs</h3>
+          <p>Benchmark shared concept graphs across a team, spot knowledge gaps before a launch, and reinforce what's slipping.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- WHO ITS FOR SECTION END -->
+
+  <!-- PRICING SECTION START -->
+  <section class="section pricing" id="pricing">
+    <div class="wrap">
+      <p class="eyebrow">Pricing</p>
+      <h2>Start free, scale your ledger</h2>
+
+      <div class="pricing-toggle">
+        <span>Monthly</span>
+        <label class="switch">
+          <input type="checkbox" id="billing-toggle">
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+        </label>
+        <span>Annual <em>— 2 months free</em></span>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card reveal">
+          <h3>Explorer</h3>
+          <p class="price" data-monthly="$0" data-annual="$0">$0</p>
+          <span class="price-period">forever free</span>
+          <ul>
+            <li>Up to 100 tracked concepts</li>
+            <li>Weekly retention check-ins</li>
+            <li>Single acquisition, retention &amp; application ledger</li>
+            <li>Web dashboard access</li>
+          </ul>
+          <a href="#beta" class="btn btn--ghost btn--block">Join the Beta</a>
+        </article>
+
+        <article class="price-card price-card--featured reveal">
+          <span class="price-badge">Most tracked</span>
+          <h3>Analyst</h3>
+          <p class="price" data-monthly="$9" data-annual="$7">$9</p>
+          <span class="price-period">per month</span>
+          <ul>
+            <li>Unlimited tracked concepts</li>
+            <li>Adaptive spaced-repetition scheduler</li>
+            <li>Application streaks &amp; domain breakdowns</li>
+            <li>Full ledger history &amp; export</li>
+          </ul>
+          <a href="#beta" class="btn btn--primary btn--block">Join the Beta</a>
+        </article>
+
+        <article class="price-card reveal">
+          <h3>Cohort</h3>
+          <p class="price" data-monthly="$19" data-annual="$15">$19</p>
+          <span class="price-period">per seat / month</span>
+          <ul>
+            <li>Everything in Analyst</li>
+            <li>Shared concept graphs across a team</li>
+            <li>Team retention benchmarking</li>
+            <li>Admin dashboard &amp; SSO</li>
+          </ul>
+          <a href="#beta" class="btn btn--ghost btn--block">Talk to Us</a>
+        </article>
+      </div>
+    </div>
+  </section>
+  <!-- PRICING SECTION END -->
+
+  <!-- FAQ SECTION START -->
+  <section class="section faq" id="faq">
+    <div class="wrap faq-grid">
+      <div>
+        <p class="eyebrow">Questions</p>
+        <h2>Frequently asked</h2>
+      </div>
+      <div class="accordion">
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">Is this based on real cognitive science?</button>
+          <div class="accordion-panel"><p>Yes. The scheduling logic draws on spaced repetition research and the testing effect, and the Retention Index is modeled directly on the Ebbinghaus forgetting curve, with per-concept stability estimated from your own recall history.</p></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">How do I log a concept?</button>
+          <div class="accordion-panel"><p>Add a concept with its source, a one-line definition in your own words, and an initial confidence score. It takes under thirty seconds and immediately enters the Acquisition Ledger.</p></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">What counts as "active use"?</button>
+          <div class="accordion-panel"><p>Citing a concept in your own writing, applying it in a decision, teaching it to someone else, or referencing it while working — any of these can be logged as an application event and flow into your Application Ledger.</p></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">Can I track team knowledge, not just my own?</button>
+          <div class="accordion-panel"><p>Cohort plans let a team share a concept graph, see aggregate retention benchmarks by domain, and flag areas where collective understanding is thinning before it becomes a problem.</p></div>
+        </div>
+        <div class="accordion-item">
+          <button class="accordion-trigger" aria-expanded="false">Is my data private?</button>
+          <div class="accordion-panel"><p>Your individual ledger is private by default. Team plans only surface aggregated, anonymized benchmarks unless a member explicitly opts to share specific entries.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- FAQ SECTION END -->
+
+  <!-- FINAL CTA SECTION START -->
+  <section class="section final-cta" id="beta">
+    <div class="wrap final-cta-inner">
+      <h2>Start your ledger</h2>
+      <p>Beta access is opening in small cohorts so we can watch retention data closely as we tune the model. No credit card required.</p>
+      <form class="beta-form" action="#" method="post">
+        <label class="sr-only" for="beta-email">Email address</label>
+        <input type="email" id="beta-email" name="email" placeholder="you@domain.com" required>
+        <button type="submit" class="btn btn--primary">Request Access</button>
+      </form>
+      <p class="cta-fine">Cohorts open every two weeks. We'll email you when a seat is ready.</p>
+    </div>
+  </section>
+  <!-- FINAL CTA SECTION END -->
+
+</main>
+
+<!-- FOOTER SECTION START -->
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <div class="footer-brand">
+      <span class="logo-text">Concept Contacts</span>
+      <p>A quantified ledger for what you acquire, retain, and use.</p>
+    </div>
+    <nav class="footer-col" aria-label="Product">
+      <h4>Product</h4>
+      <a href="#ledgers">Framework</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <nav class="footer-col" aria-label="Company">
+      <h4>Company</h4>
+      <a href="#method">Methodology</a>
+      <a href="#audience">Who it's for</a>
+      <a href="#beta">Beta Access</a>
+    </nav>
+    <nav class="footer-col" aria-label="Legal">
+      <h4>Legal</h4>
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>© 2024 Concept Contacts. All measurements are self-reported and estimated.</p>
+    <p class="yvow-credit">Built with help from <a href="https://yourveryownweb.site" rel="noopener">YourVeryOwnWeb.site</a></p>
+  </div>
+</footer>
+<!-- FOOTER SECTION END -->
+
+<script src="assets/js/scripts.js"></script>
+</body>
+</html>
