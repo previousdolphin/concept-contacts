@@ -28,10 +28,10 @@ Once `R̃ᵢ` depends on neighbours, two things break:
 
 ## 3.2 Value
 
-Every node carries a value `vᵢ` — what it is worth having available. Two factors:
+Every node carries a value `vᵢ` — what it is worth having available:
 
 ```
-vᵢ  =  demandᵢ  ×  leverageᵢ
+vᵢ  =  demandᵢ
 ```
 
 **`demandᵢ` — application pull.** How much this concept is actually reached for.
@@ -39,17 +39,33 @@ Derived from the Application Ledger
 ([`04`](04-ledgers.md#43-application--the-only-ledger-with-an-external-signal)):
 recent application events touching `i`, optionally boosted by declared upcoming
 need (an exam, a project). This is the term that keeps the scheduler pointed at
-the user's real life rather than at their logging habits.
+the user's real life rather than at their logging habits. It is computed, not
+user-assigned — the standard the site sets for itself ("a computed figure, not a
+rating you assign yourself").
 
-**`leverageᵢ` — structural position.** The size of `i`'s downstream derivational
-closure, plus one. A prerequisite that ten concepts are reconstructible through
-is worth more per review minute than a leaf, because restoring it raises `R̃`
-across everything it supports
+### Why structural position is *not* a factor here
+
+The obvious move is to multiply demand by **leverage** — the size of a node's
+downstream derivational closure — on the reasoning that a prerequisite ten
+concepts depend on is worth more per review minute than a leaf. An earlier
+version of this document did exactly that.
+
+It double-counts. The objective below is `Σᵢ vᵢ · R̃ᵢ`, and `R̃` **already**
+propagates a review of a hub to everything beneath it
 ([`2.6`](02-memory-model.md#26-facilitation-and-one-thing-deliberately-left-out)).
+A hub therefore earns its keep twice: once through the lift it gives its
+dependents' `R̃`, and again through a weight on its own term that encodes the
+same dependents. Measured on the example in
+[`3.4`](#worked-example-where-this-diverges-from-thresholding), the
+double-counting inflated the scheduler's apparent advantage from **3.9% to
+31.0%** — roughly eight-fold.
 
-Both are computed, neither is user-assigned. That is the standard the site sets
-for itself ("a computed figure, not a rating you assign yourself") and it should
-apply here too.
+So structural benefit flows through `R̃` propagation and nowhere else. This is
+not a loss: the scheduler still prefers the hub, because lifting six dependents
+is genuinely worth more than lifting one leaf, and the objective can see that
+without any help from the value function. Leverage survives as a **reporting
+diagnostic** — "these are your load-bearing concepts" is useful to show a user —
+but it never enters the maths.
 
 ## 3.3 The objective
 
@@ -70,8 +86,7 @@ Symbols added here, on top of the table in
 | `A` | review set | the nodes selected for review this session |
 | `B` | budget | available review capacity, in minutes or cards |
 | `f(A)` | objective | value-weighted effective retrievability after `A` |
-| `demandᵢ` | application pull | how much node `i` is actually reached for |
-| `leverageᵢ` | structural position | size of `i`'s downstream derivational closure, plus one |
+| `demandᵢ` | application pull | how much node `i` is actually reached for; `vᵢ = demandᵢ` |
 
 ### On submodularity
 
@@ -112,22 +127,28 @@ exact for submodular `f` and typically an order of magnitude faster.
 ### Worked example: where this diverges from thresholding
 
 A graph with one hub — `ROOT` at `R = 0.55` with six dependents at `R = 0.45`
-each — plus three isolated trivia nodes at `R = 0.10`. All demand equal, so value
-is pure leverage: `v_ROOT = 7`, everything else `1`. Budget: 2 reviews.
+each — plus three isolated trivia nodes at `R = 0.10`. Demand is uniform, so
+`vᵢ = 1` for every node and the graph structure is the *only* thing
+distinguishing them. Budget: 2 reviews.
 
 ```
-start objective                    =  7.699
+start objective                    =  4.399
 
 graph-aware greedy
-  pick 1: ROOT   (+3.844)
+  pick 1: ROOT   (+1.144)
   pick 2: triv1  (+0.900)
-  → ['ROOT', 'triv1']               = 12.443
+  → ['ROOT', 'triv1']               =  6.443
 
 naive lowest-R-first
-  → ['triv1', 'triv2']              =  9.499
+  → ['triv1', 'triv2']              =  6.199
 
-greedy beats thresholding by 31.0%
+greedy beats thresholding by 3.9%
 ```
+
+**3.9% is a modest result and it should be read as one.** It is the honest size
+of the graph effect on this graph at this budget, with no help from a value
+function that smuggles the same structure in twice. The earlier 31% figure was
+mostly the double-count described in [`3.2`](#why-structural-position-is-not-a-factor-here).
 
 The mechanism, isolated: reviewing `ROOT` lifts each dependent's `R̃` from 0.591
 to 0.707 **without touching their own `R`**, which stays at 0.45. Six nodes get
@@ -138,6 +159,10 @@ nothing.
 
 This is the concrete answer to "why not just use Anki": Anki is right about
 *when* to review a card and has no way to be right about *which* cards matter.
+The answer is real but small — a few percent on a favourable toy graph. Whether
+it is worth the modelling complexity on real data is exactly what the gate in
+[`06`](06-evaluation-protocol.md#61-the-central-test) is for, and it is entirely
+possible the answer is no.
 
 ## 3.5 Cold start
 
@@ -151,7 +176,11 @@ individuated. Priors, in order of preference:
    isolated recall because recall is the wrong probe for it.
 2. **Neighbour statistics.** If the node arrives with proposed prerequisite
    edges, inherit a difficulty prior from its parents. Concepts in a chain the
-   user finds hard tend to be hard.
+   user finds hard tend to be hard. A new node also starts with `demand = 0`, so
+   it is reachable by the scheduler only through the `R̃` it lends its dependents
+   until its first application event — which is correct, but means a freshly
+   captured concept with no dependents and no applications will sit unreviewed
+   unless the user declares upcoming need.
 3. **Population prior.** Failing both, the fitted population mean.
 
 The honest caveat: priors 1 and 2 are assumptions with no data behind them here,

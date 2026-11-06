@@ -28,15 +28,25 @@ Three specific ways the gap opens:
   system built on recognition probes will report high retention for knowledge
   that is not available for use.
 
-Three design responses, all of which cost something:
+Four design responses, all of which cost something:
 
 1. **Probes are generated at capture and held out.** The probe set is written
    when the concept is logged, before any review, and individual probes are not
    shown until scheduled. This prevents the user from studying toward the
    specific question.
-2. **Format rotation.** Each review draws a probe of a *different* form than the
+2. **Every probe is facet-tagged.** Each probe records which element(s) of the
+   gloss it targets. This is not bookkeeping: the split rule in
+   [`01`](01-what-is-a-concept.md#the-dissociation-criterion) fires when a node's
+   probes dissociate — reliably passing some facets and failing others — and
+   that is **unobservable unless probes are facet-resolved from the start.** A
+   probe set written against the node as an undifferentiated whole can never
+   expose the boundary it would be split along, so the individuation criterion
+   that the whole ontology rests on would never fire. The rubric in
+   [5.3](#grading-free-recall) already scores content elements rather than
+   resemblance, so the data exists; facet-tagging is what makes it addressable.
+3. **Format rotation.** Each review draws a probe of a *different* form than the
    last. Costs probe-generation effort; buys resistance to format fluency.
-3. **Recognition probes are never used to update `R`.** They may be used for
+4. **Recognition probes are never used to update `R`.** They may be used for
    low-stakes warm-ups. They do not feed the model.
 
 ## 5.2 The probe ladder
@@ -44,18 +54,34 @@ Three design responses, all of which cost something:
 Different concept types ([`01`](01-what-is-a-concept.md#12-node-schema)) are
 testable at different rungs, and the rungs are not interchangeable.
 
-| Rung | Form | Tests | Valid for |
-|---|---|---|---|
-| 1. Cued recall | prompt → definition | availability under a cue | `fact`, `definition` |
-| 2. Free recall | "what is X, in your words" | availability, unaided | `fact`, `definition`, `procedure` |
-| 3. Application | a problem requiring the concept | usability | `procedure`, `heuristic`, `schema` |
-| 4. Transfer | a problem in an unfamiliar surface form | structural understanding | `schema`, `heuristic` |
+| Rung | Form | Tests | Measures | Valid for |
+|---|---|---|---|---|
+| 1. Cued recall | prompt → definition | availability under a cue | `R` | `fact`, `definition` |
+| 2. Free recall | "what is X, in your words" | availability, unaided | `R` | `fact`, `definition`, `procedure` |
+| 3. **Derivation** | "you may work it out — show your reasoning" | **reconstructability** | **`R̃`** | any type with incoming edges |
+| 4. Application | a problem requiring the concept | usability | `R̃` | `procedure`, `heuristic`, `schema` |
+| 5. Transfer | a problem in an unfamiliar surface form | structural understanding | `R̃` | `schema`, `heuristic` |
+
+**Rung 3 exists because `R` and `R̃` are not the same quantity and cannot be
+measured by the same probe.** `R` is the probability of immediate unaided recall;
+`R̃` adds the probability of *rederiving* a forgotten concept from its
+neighbours ([`02.5`](02-memory-model.md#25-graph-coupled-retrievability)), and
+derivation takes minutes. A timed recall probe measures `R` by construction — it
+cuts the user off before reconstruction can happen. Without a rung that permits
+derivation and times it, the graph term in `02` has **no observable at all**, and
+the central experiment in [`06`](06-evaluation-protocol.md#61-the-central-test)
+is testing it against the wrong outcome variable.
+
+A derivation probe records three things: whether the user produced the concept,
+how long it took, and — where the reasoning is shown — which neighbours they
+went through. That last field is the direct training signal for the `κ`
+coefficients, which are otherwise the least-constrained parameters in the model.
 
 **The critical claim: rungs 1–2 cannot distinguish a held schema from a
 memorised sentence.** If a user writes a good gloss for "principal-agent problem"
 and can reproduce it on demand, that establishes they retain the gloss. It
 establishes nothing about whether they would recognise a principal-agent problem
-in a situation not labelled as one. Only rungs 3–4 touch that, and they are
+in a situation not labelled as one. Only rungs 4–5 touch that, and they are
 expensive — they need a generated problem, they take minutes rather than seconds,
 and they cannot be graded by string comparison.
 
@@ -63,8 +89,8 @@ This has a product consequence the site's "takes seconds per concept" framing
 does not survive: **the concepts most worth tracking are the ones cheapest probes
 cannot measure.** A system that only runs rungs 1–2 will systematically report
 its best numbers for its least valuable content. The reasonable compromise is a
-budget split — most reviews at rungs 1–2, a scheduled minority at 3–4 for
-high-value nodes — with the explicit understanding that `R` for a `schema` node
+budget split — most reviews at rungs 1–2, a scheduled minority at 3–5 for
+high-demand nodes — with the explicit understanding that `R` for a `schema` node
 is only as good as its last transfer probe.
 
 ## 5.3 Where LLMs do the work
@@ -117,7 +143,7 @@ problem, and it needs mechanical answers rather than good intentions.
 | Attack | Mechanism | Countermeasure |
 |---|---|---|
 | Gloss editing after seeing a probe | Rewrite the gloss to match what you just failed to recall | Glosses are versioned and frozen while a probe is outstanding; a post-hoc edit marks the review as ungraded |
-| Generous self-grading | Rate your own vague answer as correct | Rungs 2–4 are judge-graded, not self-graded; self-grading is disclosed where used |
+| Generous self-grading | Rate your own vague answer as correct | Rungs 2–5 are judge-graded, not self-graded; self-grading is disclosed where used |
 | Easy-material bias | Log only what is easy to log and to recall | Value weighting ([`04`](04-ledgers.md#42-retention--value-weighted-not-a-flat-mean)) demotes it |
 | Application inflation | Claim applications that didn't happen | `artifact_ref` required ([`04`](04-ledgers.md#43-application--the-only-ledger-with-an-external-signal)) |
 | Review-timing selection | Review early, while `R` is still high, to keep grades good | The scheduler owns timing; early reviews are recorded but weighted by their actual `R` ([`2.2`](02-memory-model.md#22-node-state-difficulty-stability-retrievability)), which is where the model already handles this correctly |

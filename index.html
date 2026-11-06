@@ -53,26 +53,26 @@
     <div class="wrap hero-inner">
       <p class="eyebrow">A quantified instrument for your mind</p>
       <h1>Quantify what<br>you actually know.</h1>
-      <p class="hero-sub">Concept Contacts logs every idea you deliberately acquire, tests how much of it survives without a prompt, and flags which concepts you actually put to work. Stop guessing at your own understanding — measure it.</p>
+      <p class="hero-sub">Ideas don't live alone in your head — they hold each other up. Concept Contacts tracks the connections between the concepts you acquire, tests what survives without a prompt, and shows you which ideas are load-bearing and which are sitting isolated and unused.</p>
       <div class="hero-cta">
         <a href="#beta" class="btn btn--primary">Join the Beta</a>
         <a href="#ledgers" class="btn btn--ghost">See the Method ↓</a>
       </div>
     </div>
 
-    <div class="console-bar" aria-label="Live aggregate statistics">
+    <div class="console-bar" aria-label="Sample ledger statistics">
       <div class="wrap console-inner">
         <div class="console-stat">
           <span class="console-num" data-target="128402" data-suffix="">0</span>
-          <span class="console-label">Concepts logged, all users</span>
+          <span class="console-label">Concepts logged · sample ledger</span>
         </div>
         <div class="console-stat">
           <span class="console-num" data-target="61" data-suffix="%">0</span>
-          <span class="console-label">Average retention index</span>
+          <span class="console-label">Retention index · sample ledger</span>
         </div>
         <div class="console-stat">
           <span class="console-num" data-target="3940" data-suffix="">0</span>
-          <span class="console-label">Active recall events / day</span>
+          <span class="console-label">Recall events / day · sample ledger</span>
         </div>
       </div>
     </div>
@@ -84,8 +84,8 @@
     <div class="wrap problem-grid">
       <h2>The gap between exposure and understanding</h2>
       <div class="problem-copy">
-        <p>You've watched the lecture, highlighted the chapter, and saved the article to a folder you'll never reopen. Exposure feels like progress. But research on the forgetting curve suggests most of what enters your working memory is gone within 48 hours — and what remains rarely surfaces when it actually matters.</p>
-        <p>Concept Contacts closes that gap. Instead of a vague sense that you "learned that once," you get a measured, honest account of what you've captured, what you've kept, and what you've actually used — three separate ledgers, tracked continuously.</p>
+        <p>You've watched the lecture, highlighted the chapter, and saved the article to a folder you'll never reopen. Exposure feels like progress. But retention decays sharply without reinforcement, and the decay is steepest right after you learn something — so what you keep is mostly decided in the first few days, by whether anything brought the idea back.</p>
+        <p>Concept Contacts closes that gap. Instead of a vague sense that you "learned that once," you get a measured account of what you've captured, what you've kept, and what you've actually used — three separate ledgers, plus the connections between them, which is where most of the signal turns out to live.</p>
       </div>
     </div>
   </section>
@@ -103,30 +103,30 @@
         <article class="ledger-card reveal">
           <span class="ledger-index">01</span>
           <h3>Acquisition Ledger</h3>
-          <p>Every concept you deliberately capture — from a lecture, a paper, a conversation, a book — gets an entry: source, context, and a one-line definition written in your own words, not the author's.</p>
+          <p>Every concept you capture — from a lecture, a paper, a conversation, a book — gets an entry: source, context, and a one-line definition in your own words. Writing it yourself is not bookkeeping; composing that sentence is itself an act of remembering, and it gives us the version <em>you</em> meant to check your later answers against.</p>
           <div class="ledger-metric">
             <span class="ledger-metric-num" data-target="1842" data-suffix="">0</span>
-            <span class="ledger-metric-label">lifetime entries · sample profile</span>
+            <span class="ledger-metric-label">concepts captured · a count, not a score</span>
           </div>
         </article>
 
         <article class="ledger-card reveal">
           <span class="ledger-index">02</span>
           <h3>Retention Ledger</h3>
-          <p>Short, spaced retrieval checks estimate how much of each concept survives without a prompt. The balance rises on correct recall and decays on a schedule modeled on the forgetting curve.</p>
+          <p>Spaced retrieval checks estimate how much of each concept survives without a prompt — weighted toward the concepts you actually reach for, because an average over everything you logged mostly measures your easiest material. Each check also updates how long the idea should last before the next one.</p>
           <div class="ledger-metric">
             <span class="ledger-metric-num" data-target="64" data-suffix="%">0</span>
-            <span class="ledger-metric-label">retention index · sample profile</span>
+            <span class="ledger-metric-label">retention index · demand-weighted</span>
           </div>
         </article>
 
         <article class="ledger-card reveal">
           <span class="ledger-index">03</span>
           <h3>Application Ledger</h3>
-          <p>Concepts you cite, apply, teach, or build with in real work get flagged as active. This ledger tracks not what you know in theory, but what you actually reach for.</p>
+          <p>Concepts you cite, apply, teach, or build with get logged as active — each with a link to the work itself. We require the link: "I used that idea," with nothing attached, is the same comfortable feeling this tool exists to replace. It also tells us which concepts you use <em>together</em>, which is how the connections get built.</p>
           <div class="ledger-metric">
             <span class="ledger-metric-num" data-target="41" data-suffix="">0</span>
-            <span class="ledger-metric-label">applications this month · sample profile</span>
+            <span class="ledger-metric-label">applications this month · each with a referent</span>
           </div>
         </article>
 
@@ -140,7 +140,7 @@
     <div class="wrap">
       <p class="eyebrow">The loop</p>
       <h2>How it works</h2>
-      <p class="section-lede">A short, repeatable cycle runs behind every concept in your ledger. It takes seconds per concept and compounds over months.</p>
+      <p class="section-lede">A short, repeatable cycle runs behind every concept in your ledger. Most checks take seconds; the ones that test whether you can <em>apply</em> an idea take longer, and we schedule those sparingly for the concepts that earn it.</p>
 
       <div class="timeline" id="timeline">
         <div class="timeline-track"><div class="timeline-fill" id="timeline-fill"></div></div>
@@ -153,17 +153,17 @@
         <div class="timeline-step" data-step="1">
           <span class="step-num">2</span>
           <h3>Quiz</h3>
-          <p>Spaced micro-quizzes surface the concept again shortly before you'd naturally forget it.</p>
+          <p>We ask again just before you'd have forgotten — the one window where reaching for an idea does real work. A quiz that feels easy did almost nothing for you.</p>
         </div>
         <div class="timeline-step" data-step="2">
           <span class="step-num">3</span>
           <h3>Reinforce</h3>
-          <p>Correct recalls strengthen the ledger balance; misses schedule a closer follow-up automatically.</p>
+          <p>Each successful reach buys a longer gap before the next one. A miss shortens it — and if you'd lost the prerequisites too, we go back to those first.</p>
         </div>
         <div class="timeline-step" data-step="3">
           <span class="step-num">4</span>
           <h3>Track</h3>
-          <p>Dashboards show acquisition, retention and application side by side, updated in real time.</p>
+          <p>See acquisition, retention and application side by side — plus which concepts are load-bearing, and which are isolated and never used.</p>
         </div>
       </div>
     </div>
@@ -175,7 +175,7 @@
     <div class="wrap">
       <p class="eyebrow">Inside the tool</p>
       <h2>Your mind, read out like an instrument</h2>
-      <p class="section-lede">A live preview of a sample ledger — every number here updates continuously from real usage inside the product.</p>
+      <p class="section-lede">An illustration of a single ledger. These numbers are a worked example, not live data — the product is in closed beta and nothing here is aggregated from real users.</p>
 
       <div class="dashboard-panel reveal">
         <div class="dashboard-header">
@@ -186,7 +186,7 @@
               <span>Product Designer · 312-day streak</span>
             </div>
           </div>
-          <span class="dashboard-tag">Live ledger</span>
+          <span class="dashboard-tag">Sample ledger</span>
         </div>
 
         <div class="dashboard-metrics">
@@ -223,7 +223,7 @@
         </div>
 
         <div class="dashboard-bars">
-          <h4>Retention by domain</h4>
+          <h4>Retention by domain · illustrative</h4>
           <div class="bar-row">
             <span class="bar-label">Design Systems</span>
             <div class="bar-track"><div class="bar-fill" data-percent="88"></div></div>
@@ -256,17 +256,19 @@
       <div class="method-copy">
         <p class="eyebrow">The science</p>
         <h2>Built on retrieval practice, not vibes</h2>
-        <p>Concept Contacts is a working implementation of two well-established findings in cognitive psychology: Ebbinghaus's forgetting curve, which shows that recall drops sharply and predictably without reinforcement, and the testing effect, which shows that actively retrieving a memory strengthens it far more than re-reading it.</p>
-        <p>Every ledger balance is a computed figure, not a rating you assign yourself: the Retention Index is a weighted correct-recall rate across scheduled intervals, decayed by elapsed time since last successful retrieval. Nothing about the score is arbitrary, and nothing about it is static.</p>
+        <p>Two findings in cognitive psychology do the structural work here. The <strong>testing effect</strong>: actively retrieving a memory strengthens it far more than re-reading it. And the <strong>spacing effect</strong>: <em>when</em> you retrieve changes how much you gain, with the largest gains coming from recall that is difficult but still succeeds. The second is the one everything depends on — without it there would be nothing to schedule.</p>
+        <p>Every ledger balance is computed, not a rating you assign yourself. We model each concept with a <em>stability</em> — how long until your recall of it drops to 90% — which lengthens with each successful retrieval, and lengthens most when the retrieval was hard. Decay follows a power curve rather than a simple exponential, because real forgetting has a much longer tail than an exponential allows.</p>
+
+        <p>Then the part that isn't standard spaced repetition: <strong>we don't score concepts independently.</strong> A concept you've forgotten but could rederive from its prerequisites is in a different state from one whose foundations are gone too, and the second needs different treatment — go back to the foundations, because re-drilling the top of a structure with no base doesn't hold. How much reconstruction is worth is a parameter we are still measuring, and our own early estimate of how much it beats ordinary spaced repetition is modest. We would rather tell you that than round it up.</p>
       </div>
       <div class="method-formula reveal" aria-hidden="true">
         <p class="formula-label">Retention Index</p>
-        <p class="formula">R = Σ (wᵢ · cᵢ) · e^(–t / s)</p>
+        <p class="formula">R̃ = R + (1 – R) · ρ</p>
         <ul class="formula-key">
-          <li><span>wᵢ</span> weight of interval i</li>
-          <li><span>cᵢ</span> correct recall at interval i</li>
-          <li><span>t</span> time since last recall</li>
-          <li><span>s</span> concept-specific stability</li>
+          <li><span>R</span> chance you recall it right now, unaided</li>
+          <li><span>ρ</span> chance you could rebuild it from connected concepts</li>
+          <li><span>S</span> stability — days until recall drops to 90%</li>
+          <li><span>R̃</span> what we report: recall, plus what you could reconstruct</li>
         </ul>
       </div>
     </div>
@@ -281,7 +283,7 @@
       <div class="audience-grid">
         <article class="audience-card reveal">
           <h3>Students</h3>
-          <p>Turn cramming into scheduled, measurable retention — and walk into exams with a real number instead of a hope.</p>
+          <p>Turn cramming into scheduled retention, and find out which prerequisites have quietly gone missing before the exam does it for you.</p>
         </article>
         <article class="audience-card reveal">
           <h3>Researchers &amp; Professionals</h3>
@@ -293,7 +295,7 @@
         </article>
         <article class="audience-card reveal">
           <h3>Teams &amp; Orgs</h3>
-          <p>Benchmark shared concept graphs across a team, spot knowledge gaps before a launch, and reinforce what's slipping.</p>
+          <p>Share a concept graph across a team, spot the prerequisites nobody has retained before a launch, and reinforce what's slipping.</p>
         </article>
       </div>
     </div>
@@ -349,7 +351,7 @@
           <span class="price-period">per seat / month</span>
           <ul>
             <li>Everything in Analyst</li>
-            <li>Shared concept graphs across a team</li>
+            <li>Shared team concept graph</li>
             <li>Team retention benchmarking</li>
             <li>Admin dashboard &amp; SSO</li>
           </ul>
@@ -370,19 +372,19 @@
       <div class="accordion">
         <div class="accordion-item">
           <button class="accordion-trigger" aria-expanded="false">Is this based on real cognitive science?</button>
-          <div class="accordion-panel"><p>Yes. The scheduling logic draws on spaced repetition research and the testing effect, and the Retention Index is modeled directly on the Ebbinghaus forgetting curve, with per-concept stability estimated from your own recall history.</p></div>
+          <div class="accordion-panel"><p>In parts, and it's worth separating them. The scheduling logic rests on the testing effect and the spacing effect, both well replicated, and per-concept stability is estimated from your own recall history using an established retention model. What is <em>not</em> settled science is our addition: scoring concepts by how reconstructible they are from neighbouring concepts. That ideas support each other is well supported; that we can measure it precisely enough to schedule by it is a hypothesis we're testing, and we publish what we find either way.</p></div>
         </div>
         <div class="accordion-item">
           <button class="accordion-trigger" aria-expanded="false">How do I log a concept?</button>
-          <div class="accordion-panel"><p>Add a concept with its source, a one-line definition in your own words, and an initial confidence score. It takes under thirty seconds and immediately enters the Acquisition Ledger.</p></div>
+          <div class="accordion-panel"><p>Add a concept with its source and a one-line definition in your own words. It takes under thirty seconds. Note that a freshly captured concept is a <em>candidate</em> — until it has been probed a few times we don't know whether it's one idea or three, so it counts toward your captured total but not toward any score.</p></div>
         </div>
         <div class="accordion-item">
           <button class="accordion-trigger" aria-expanded="false">What counts as "active use"?</button>
-          <div class="accordion-panel"><p>Citing a concept in your own writing, applying it in a decision, teaching it to someone else, or referencing it while working — any of these can be logged as an application event and flow into your Application Ledger.</p></div>
+          <div class="accordion-panel"><p>Citing a concept in your writing, applying it in a decision, teaching it, or building with it — any of these count, <strong>but each needs a link to the thing itself</strong>: the commit, the document, the message, the decision record. An application you only assert is exactly the unfalsifiable feeling we're trying to replace, so we don't log it. This makes Applications your smallest number by design, and the only one with evidence behind it that doesn't come from you describing yourself.</p></div>
         </div>
         <div class="accordion-item">
           <button class="accordion-trigger" aria-expanded="false">Can I track team knowledge, not just my own?</button>
-          <div class="accordion-panel"><p>Cohort plans let a team share a concept graph, see aggregate retention benchmarks by domain, and flag areas where collective understanding is thinning before it becomes a problem.</p></div>
+          <div class="accordion-panel"><p>Every ledger is a concept graph — that's the core of the product, not a team upgrade. What Cohort plans add is <em>sharing</em> one: aggregate retention benchmarks, and a view of where collective understanding is thinning before it becomes a problem.</p></div>
         </div>
         <div class="accordion-item">
           <button class="accordion-trigger" aria-expanded="false">Is my data private?</button>
@@ -397,7 +399,7 @@
   <section class="section final-cta" id="beta">
     <div class="wrap final-cta-inner">
       <h2>Start your ledger</h2>
-      <p>Beta access is opening in small cohorts so we can watch retention data closely as we tune the model. No credit card required.</p>
+      <p>Beta access is opening in small cohorts so we can measure whether the reconstruction model actually predicts your recall — the open question in the method above. No credit card required.</p>
       <form class="beta-form" action="#" method="post">
         <label class="sr-only" for="beta-email">Email address</label>
         <input type="email" id="beta-email" name="email" placeholder="you@domain.com" required>

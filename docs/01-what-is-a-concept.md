@@ -47,6 +47,15 @@ some facets and failing others, across occasions, beyond noise — is a candidat
 for splitting. The system proposes the split along the facet boundary its probe
 history already exposes. The user confirms.
 
+This rule has a precondition that is easy to state and easy to forget: **probes
+must be facet-tagged at generation**, each recording which element of the gloss
+it targets ([`05.1`](05-measurement-and-probes.md#51-a-probe-measures-probe-performance)).
+A probe set written against the node as an undifferentiated whole cannot expose
+any boundary, so the split rule would never fire and the dissociation criterion
+would be decorative. The requirement runs the other way round from how it
+intuitively reads: the system must probe for facets *before* it has any reason to
+believe the node needs splitting.
+
 **Merge rule.** Two nodes whose recall outcomes are near-perfectly correlated
 across occasions are not two memories. They are one memory being billed twice.
 Propose a merge.
@@ -56,8 +65,9 @@ that the ontology is miscut. This matters for [`05`](05-measurement-and-probes.m
 splitting on evidence requires probe histories rich enough to show the
 dissociation, which is a real data requirement, not a free lunch. In particular,
 a node reviewed three times cannot be split on evidence — the criterion needs
-occasions, and early in a node's life there aren't any. Until then, granularity
-is the user's guess, and the system should not pretend otherwise.
+several facet-tagged occasions, and early in a node's life there aren't any.
+Until then, granularity is the user's guess, and the system should not pretend
+otherwise.
 
 ### What this rules out
 

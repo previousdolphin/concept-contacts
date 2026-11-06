@@ -78,6 +78,8 @@ it is a separate decision from getting the theory right.
 
 | # | Document | What it settles |
 |---|---|---|
+| — | [**Plain-language walkthrough**](explainer.md) | What the product does, for end users. No maths. Start here if you want the idea rather than the derivation |
+| 00 | [The argument](00-argument.md) | Every claim, its type (definitional / empirical / assumed), its falsifier, and what fails with it |
 | 01 | [What is a concept](01-what-is-a-concept.md) | Individuation, node and edge schema, the definition of a contact |
 | 02 | [Memory model](02-memory-model.md) | Per-node DSR state, graph-coupled retrievability, worked numbers |
 | 03 | [Scheduling](03-scheduling.md) | What to review under a budget, and why it isn't Anki |
@@ -85,9 +87,21 @@ it is a separate decision from getting the theory right.
 | 05 | [Measurement and probes](05-measurement-and-probes.md) | Probe design, LLM grading, validity threats |
 | 06 | [Evaluation protocol](06-evaluation-protocol.md) | How to falsify all of the above; open problems |
 
-Read `01` and `02` in order — everything downstream depends on the notation they
-fix. `03`, `04`, and `05` are independent of each other. `06` is the one that
-decides whether any of this is real.
+Read [`00`](00-argument.md) first if you want to audit rather than absorb: it is
+the claim register, and it states which parts of this are established findings,
+which are testable predictions, and which are assumptions that could simply be
+wrong. Then `01` and `02` in order — everything downstream depends on the
+notation they fix. `03`, `04`, and `05` are independent of each other. `06` is
+the one that decides whether any of this is real.
+
+**Two things worth knowing before you read the rest.** The measured advantage of
+graph-aware scheduling over ordinary per-item spaced repetition, on a toy graph
+built to favour it, is **3.9%** — a modest result, and
+[`06`](06-evaluation-protocol.md#gate-2--the-graph-term) treats it as a gate to
+pass rather than a win to assume. And the foundation of the whole design is not
+the graph: it is the spacing effect (EMP-2 in
+[`00`](00-argument.md#empirical-claims)). If timing did not change the value of a
+review, there would be nothing here worth building.
 
 ## Conventions
 
@@ -99,3 +113,7 @@ decides whether any of this is real.
   need a source, the text says what would have to be measured instead.
 - Numbers in worked examples are computed, not asserted. See
   [`06`](06-evaluation-protocol.md#65-reproducing-the-worked-examples).
+- Claims are typed. [`00`](00-argument.md) is the register; if a statement in
+  `01`–`06` reads as established fact, it should appear there as **EMP** with a
+  falsifier or as **DEF**. Anything that turns out to be **ASM** wearing other
+  clothes is a defect, and the register exists to make that visible.

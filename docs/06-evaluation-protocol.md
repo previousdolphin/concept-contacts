@@ -7,18 +7,34 @@ same answer as a flashcard app.
 
 ## 6.1 The central test
 
-The whole specification rests on one empirical claim:
+### First: two models, two observables
 
-> **Effective retrievability `R̃`, which couples nodes through the graph, predicts
-> recall better than independent per-node `R`.**
+The obvious way to state the central claim is "`R̃` predicts recall better than
+`R` does." That statement is **untestable as written**, and an earlier version of
+this document was built on it.
 
-If that is false, then [`02.5`](02-memory-model.md#25-graph-coupled-retrievability)
-is wrong, `04`'s retention index is wrong, `03`'s scheduler is optimising a
-fiction, and the correct product is FSRS with a nicer interface. This is
-therefore not a metric to monitor. It is a gate.
+`R` is the probability of immediate unaided recall. `R̃` adds the probability of
+*rederiving* the concept from its neighbours, which takes minutes
+([`02.5`](02-memory-model.md#25-graph-coupled-retrievability)). A timed recall
+probe cuts the user off before derivation can happen, so it measures `R` — by
+construction, not by accident. Scoring `R̃` against timed-recall outcomes
+therefore guarantees it looks overconfident, and **the experiment would reject
+the graph model even if the graph model were exactly right.** A falsification
+protocol that cannot distinguish a false hypothesis from a mismeasured one is
+not doing its job.
 
-**Setup.** Collect review logs: `(node, timestamp, elapsed, grade)` plus the
-graph at review time. Fit on a prefix, predict held-out later reviews.
+So the two quantities are tested separately, against the observables that
+actually correspond to them ([`05.2`](05-measurement-and-probes.md#52-the-probe-ladder)):
+
+| Quantity | Claim | Outcome variable |
+|---|---|---|
+| `R` | per-node DSR predicts immediate recall | rung 1–2 probe outcomes |
+| `R̃` | graph coupling predicts reconstruction | rung 3–5 probe outcomes (derivation, application, transfer) |
+
+**Setup.** Collect review logs: `(node, timestamp, elapsed, rung, grade,
+latency)` plus the graph at review time. Fit on a prefix, predict held-out later
+reviews. Latency and rung are not optional columns — without them the two
+outcome variables cannot be separated at all.
 
 **Models compared.**
 
@@ -28,28 +44,49 @@ graph at review time. Fit on a prefix, predict held-out later reviews.
 | `baseline-fsrs` | per-node DSR, no graph — **the model to beat** |
 | `graph` | `R̃` with fitted κ per edge type |
 
-**Metrics.** Log-loss on binary recall outcome, primary. Calibration —
-reliability curve and Brier score — reported alongside, because a model that
-predicts recall well on average while being badly calibrated at the extremes will
-produce bad schedules regardless of its log-loss.
+**Metrics.** Log-loss on the binary outcome, primary. Calibration — reliability
+curve and Brier score — reported alongside, because a model that predicts well
+on average while being badly calibrated at the extremes will produce bad
+schedules regardless of its log-loss.
 
-**The gate:**
+### Gate 1 — the node model
 
-> Ship the graph term only if `graph` beats `baseline-fsrs` on held-out log-loss,
-> by a margin that survives per-user cross-validation.
+> `baseline-fsrs` must beat `baseline-fixed` on held-out rung 1–2 outcomes.
+
+This is the low bar, and it is near-certain to pass; FSRS is well validated. It
+is listed because if it *fails*, the data collection is broken and nothing
+downstream can be trusted.
+
+### Gate 2 — the graph term
+
+> Ship the graph term only if `graph` beats `baseline-fsrs` on held-out **rung
+> 3–5** outcomes, by a margin that survives per-user cross-validation.
 
 Not "if it looks promising". The graph adds a free parameter per edge type on top
 of an already-flexible model, so it will fit training data better whether or not
 the mechanism is real. Only held-out performance distinguishes those cases.
 
-**And the possibility that it fails.** It might. Reconstruction may be rare
-enough in practice, or slow enough, that treating it as a recall event is simply
-wrong. If so, the finding is worth having: the fallback is per-node FSRS with the
-graph retained for *scheduling value* ([`03.2`](03-scheduling.md#32-value)) and
-for the isolation signal ([`04.3`](04-ledgers.md#applications-are-contacts)),
-both of which stand on their own without the reconstruction term. That is a real
-product. It is just a more modest one, and it should be named in advance so the
-gate is not quietly renegotiated once the data arrives.
+A secondary check worth running: `graph` should **not** beat `baseline-fsrs` by
+much on rung 1–2 outcomes. The graph term models reconstruction, and
+reconstruction is not available in a timed recall probe, so a large gain there
+would indicate the κ parameters are absorbing variance they have no mechanistic
+right to — the model fitting better for the wrong reason.
+
+**And the possibility that it fails.** It might, and the prior should not be
+high. The measured advantage of graph-aware scheduling over per-item
+thresholding on a favourable toy graph is **3.9%**
+([`03.4`](03-scheduling.md#worked-example-where-this-diverges-from-thresholding)),
+and an effect that small on a graph built to show it off may not survive real
+data, real noise, and unfitted κ.
+
+If gate 2 fails, the finding is worth having. The fallback is per-node FSRS with
+the graph retained for two things that stand on their own without the
+reconstruction term: **demand propagation is not among them** — that was removed
+as double-counting ([`03.2`](03-scheduling.md#why-structural-position-is-not-a-factor-here)) —
+but the **isolation signal** ([`04.3`](04-ledgers.md#applications-are-contacts))
+and the **structural reporting** of which concepts are load-bearing both do.
+That is a real product. It is a more modest one, and it is named here in advance
+so the gate is not quietly renegotiated once the data arrives.
 
 ## 6.2 Ablations
 
@@ -61,6 +98,7 @@ Given the graph model beats baseline, isolate *what* is carrying the gain:
 | Derivational edges only | Do symmetric edges contribute at all? |
 | Uniform value weights | Is the value function ([`03.2`](03-scheduling.md#32-value)) earning its complexity? |
 | Shuffled edges | **The null test.** A random graph with the same degree distribution must *not* improve prediction. If it does, the gain is a capacity artifact and the whole model is unfalsified noise. |
+| Demand weighting restored to `demand × leverage` | Confirms the double-count: the measured scheduler advantage should jump from ~3.9% to ~31% on the [`03.4`](03-scheduling.md#worked-example-where-this-diverges-from-thresholding) graph with no change in actual behaviour. A useful regression test against the error being reintroduced. |
 
 The shuffled-edge control is the most important row and the one easiest to skip.
 
@@ -87,6 +125,15 @@ which is the worst kind this product can make.
 
 The above needs real review logs, which do not exist yet. Everything can be
 rehearsed first.
+
+**One thing cannot be rehearsed, and must be built before the first user:** the
+audit set ([`04.2`](04-ledgers.md#this-index-cannot-be-used-to-evaluate-the-scheduler)).
+The value-weighted retention index is the scheduler's own objective, so it
+cannot evaluate the scheduler — following the queue raises it by construction.
+The unbiased estimate comes from concepts sampled uniformly, probed on a
+schedule the optimiser neither controls nor sees, and excluded from the
+objective. Retrofitting that later is not possible: once the optimiser has been
+running, there is no untouched sample left to draw.
 
 **Simulation.** Generate synthetic learners with known `D`, `S` per node and a
 known ground-truth graph. Simulate reviews under a policy. Then check that the
@@ -116,18 +163,28 @@ the update rules and asserts the model's claimed properties:
 - `S' ≤ S` on every lapse, across the parameter grid
 - `R̃ ≥ R` and `R̃ ≤ 1` for every node; `R̃ = R` exactly for a node with no in-edges
 - A cycle in the prerequisite graph raises an error rather than being damped
-- A symmetric cycle produces no circular self-support
+- A pure symmetric cycle produces no circular self-support
+- **A mixed derivational-plus-symmetric pair produces no self-support either** —
+  asserted to be exactly zero, which is what the two-pass formulation in
+  [`02.5`](02-memory-model.md#25-graph-coupled-retrievability) is for
 - Severing edges returns `R̃` to `R`
 
 That harness is not committed — it is a verification tool, not a product — but
-it is small, and rebuilding it from
-[`02`](02-memory-model.md) is a genuinely useful exercise for anyone extending
-the model, since the property list above is what any reimplementation must
-satisfy. It caught one real design error: the original formulation iterated the
-reconstruction recursion over all edge types and allowed symmetric pairs to
-inflate each other through a cycle. The two-tier fix in
-[`02.5`](02-memory-model.md#25-graph-coupled-retrievability) came from that
-failure.
+it is small, and rebuilding it from [`02`](02-memory-model.md) is a genuinely
+useful exercise for anyone extending the model, since the property list above is
+what any reimplementation must satisfy.
+
+It has now caught two real design errors, both self-support leaks in the
+reconstruction term. The first: the original formulation iterated the recursion
+over all edge types and let symmetric pairs inflate each other around a cycle.
+The second, found only after the first was "fixed": evaluating `ρ_deriv` against
+parents' full `R̃` still leaked when a pair carried both a derivational and a
+symmetric edge. Both are closed by the two-pass formulation in
+[`02.5`](02-memory-model.md#25-graph-coupled-retrievability).
+
+The pattern is worth noting for anyone extending this: **every error the harness
+has caught was a quantity feeding back into itself.** That is the failure mode
+to write assertions against first.
 
 ## 6.6 Open problems
 

@@ -12,8 +12,9 @@ defined here.
 | `t` | elapsed time | ≥ 0 days | since the last review of this node |
 | `S` | stability | > 0 days | the interval at which retrievability falls to 0.9 |
 | `D` | difficulty | [1, 10] | intrinsic resistance of this node to gaining stability |
-| `R` | retrievability | (0, 1] | P(recall without help) for the node **in isolation** |
-| `R̃` | effective retrievability | (0, 1] | P(produce the concept) **given the graph** |
+| `R` | retrievability | (0, 1] | P(**immediate** unaided recall), node in isolation — what a timed recall probe measures |
+| `R̃` | effective retrievability | (0, 1] | P(produce the concept **given working time**), using the graph — what a derivation or application probe measures |
+| `R̃_deriv` | derivational retrievability | (0, 1] | intermediate: `R̃` over the prerequisite DAG alone, used to keep a node out of its own reconstruction |
 | `ρ` | reconstruction probability | [0, 1] | P(rederive from neighbours \| forgotten) |
 | `κ_e` | reconstruction coefficient | [0, 1] | how much edge type `e` supports rederivation |
 | `w_ij` | edge strength | [0, 1] | current strength of the edge from `i` to `j` |
@@ -182,36 +183,53 @@ independently offers a chance at reconstruction, and they combine as "at least
 one works":
 
 ```
-ρᵢ  =  1 − (1 − ρ_deriv,ᵢ)(1 − ρ_assoc,ᵢ)
+pass 1 — derivational subgraph only, in topological order:
+  ρ_deriv,ᵢ  =  1 − ∏ over derivational parents j  (1 − a_ji · R̃_deriv,ⱼ)
+  R̃_deriv,ᵢ =  Rᵢ + (1 − Rᵢ) · ρ_deriv,ᵢ
 
-ρ_deriv,ᵢ  =  1 − ∏ over derivational parents j  (1 − a_ji · R̃ⱼ)     ← full R̃
-ρ_assoc,ᵢ  =  1 − ∏ over symmetric neighbours j  (1 − a_ji · Rⱼ)     ← bare R
+pass 2 — top level:
+  ρ_assoc,ᵢ  =  1 − ∏ over symmetric neighbours j  (1 − a_ji · Rⱼ)      ← bare R
+  ρᵢ         =  1 − (1 − ρ_deriv,ᵢ)(1 − ρ_assoc,ᵢ)
+  R̃ᵢ         =  Rᵢ + (1 − Rᵢ) · ρᵢ
 ```
 
 with `a_ji = w_ji · κ_type`. Noisy-OR rather than a sum because supports are
 probabilities of independent reconstruction routes, and a sum would exceed 1 on
 any well-connected node.
 
-**The asymmetry between the two terms is deliberate and is the subtle part.**
-Derivational edges (`prerequisite`, `instance-of`) form a DAG
-([`01`](01-what-is-a-concept.md#13-edges--the-part-the-site-is-missing)), so
-`ρ_deriv` can use each parent's *full* `R̃` — evaluated in topological order,
-this is exact and terminates, no iteration cap, no damping constant. Symmetric
-edges can cycle. If `ρ_assoc` also used neighbours' `R̃`, then A would credit B's
-reconstruction and B would credit A's, and both nodes would inflate each other
-through a loop with nothing behind it. Using **bare `R`** on symmetric edges cuts
-that circuit exactly.
+**The two-pass structure exists to stop a node supporting its own
+reconstruction.** Derivational edges (`prerequisite`, `instance-of`) form a DAG
+([`01`](01-what-is-a-concept.md#13-edges--the-part-the-site-is-missing)), so pass
+1 can be evaluated exactly in topological order — no iteration cap, no damping
+constant. Symmetric edges can cycle, so pass 2 evaluates them against
+neighbours' **bare `R`**: if it used `R̃`, A would credit B's reconstruction while
+B credited A's, and both would inflate each other around a loop with nothing
+behind it.
 
-This was not the first formulation. The initial version iterated the full
-recursion to a fixed point over all edge types, and the property check caught
-that the D↔E analogy pair was inflating both endpoints via mutual self-support.
-The two-tier split is the fix, and it is strictly better than raising the
-iteration cap: it removes the free parameter instead of tuning it.
+Two separate leaks had to be closed here, and the second is the reason pass 1
+exists at all:
+
+1. **Pure symmetric cycles.** An earlier formulation iterated the whole
+   recursion to a fixed point across all edge types, and a property check caught
+   the D↔E analogy pair inflating both endpoints. Evaluating symmetric edges
+   against bare `R` closes this.
+2. **Mixed pairs.** That fix is *not* sufficient on its own. If `ρ_deriv` uses
+   each parent's full `R̃` — as an earlier version of this document specified —
+   then a pair carrying **both** a derivational and a symmetric edge still leaks:
+   given `A →prereq B` and `B ↔analogy A`, node `B` inflates `R̃_A` through the
+   analogy edge, and that inflated `R̃_A` then feeds `ρ_deriv,B`. Measured leak:
+   `R̃_B = 0.4301` against `0.4040` for the same graph with the loop cut.
+
+Pass 1 closes the second leak by computing a derivational-only `R̃_deriv` that
+never touches a symmetric edge. A node's own `R` therefore cannot re-enter its
+own `R̃` by any route. Verified to be exactly zero, not merely small.
 
 Verified properties: `R̃ᵢ ≥ Rᵢ` always; `R̃ᵢ ≤ 1` always; a node with no incoming
-edges has `R̃ = R` exactly; a cycle in the prerequisite graph is **rejected**
-rather than silently damped (it indicates a miscut ontology — see the merge rule
-in [`01`](01-what-is-a-concept.md#the-dissociation-criterion)).
+edges has `R̃ = R` exactly; neither a pure symmetric cycle nor a mixed
+derivational-plus-symmetric pair produces any self-support; and a cycle in the
+prerequisite graph is **rejected** rather than silently damped (it indicates a
+miscut ontology — see the merge rule in
+[`01`](01-what-is-a-concept.md#the-dissociation-criterion)).
 
 ### Worked example
 
@@ -223,11 +241,10 @@ Five nodes. `A` → `B`, `C` (prerequisite); `B`, `C` → `D` (prerequisite); `D
 | A (linear transformation) | 0.95 | 0.950 | +0.000 |
 | B (eigenvector) | 0.70 | 0.853 | +0.153 |
 | C (eigenvalue) | 0.60 | 0.797 | +0.197 |
-| D (PCA) | 0.22 | 0.710 | +0.490 |
+| D (PCA) | 0.22 | 0.704 | +0.484 |
 | E (principal axis of an ellipse) | 0.40 | 0.437 | +0.037 |
 
-`A` has no parents, so `R̃ = R` — the graph gives nothing to a root. `D` gains
-most, because it sits under two well-held prerequisites: forgotten as a fact,
+`A` has no parents, so `R̃ = R` — the graph gives nothing to a root. `D` gains most, because it sits under two well-held prerequisites: forgotten as a fact,
 recoverable as a derivation. `E` gains little, because its only support is a
 symmetric analogy edge evaluated against `D`'s *bare* `R = 0.22` — the model
 declines to let `E` borrow the reconstruction that `D` itself only has on loan.
@@ -235,12 +252,12 @@ declines to let `E` borrow the reconstruction that `D` itself only has on loan.
 Severing the graph collapses the effect, as it must:
 
 ```
-D:  R = 0.22    R̃ = 0.710 (full edges)    0.350 (edges at 25% strength)    0.220 (no edges)
+D:  R = 0.22    R̃ = 0.704 (full edges)    0.349 (edges at 25% strength)    0.220 (no edges)
 ```
 
 > **The κ values are free parameters and the largest source of uncertainty in
 > this document.** `κ_prerequisite = 0.55` is an assumption, not a finding, and
-> the +0.49 lift on `D` is large enough that getting κ wrong would visibly
+> the +0.48 lift on `D` is large enough that getting κ wrong would visibly
 > distort every ledger downstream. These must be *fit* against held-out recall
 > outcomes, and [`06`](06-evaluation-protocol.md) treats the fitted graph model
 > beating a no-graph baseline as a shipping gate rather than an expectation.

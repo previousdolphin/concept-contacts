@@ -66,8 +66,9 @@ vocabulary, trivia, definitions — precisely because those are the things that
 decompose neatly into loggable units. The number then tracks the size of your
 easiest pile.
 
-Worked example. Two hundred low-value trivia nodes at `R̃ = 0.88`, and twelve
-load-bearing concepts at `R̃ = 0.34` that carry twenty-five times the value:
+Worked example. Two hundred low-demand trivia nodes at `R̃ = 0.88`, and twelve
+load-bearing concepts at `R̃ = 0.34` that are reached for twenty-five times as
+often:
 
 ```
 flat mean            = 84.9%
@@ -89,13 +90,41 @@ retention_index = Σᵢ vᵢ · R̃ᵢ  /  Σᵢ vᵢ
 Two changes from the site's version, both consequential. `R̃` rather than `R`, so
 reconstructible knowledge counts as held
 ([`02`](02-memory-model.md#25-graph-coupled-retrievability)). And `vᵢ` weighting
-([`03`](03-scheduling.md#32-value)), so the index tracks the material that
-carries weight.
+— which is `demandᵢ`, how much the concept is actually reached for
+([`03.2`](03-scheduling.md#32-value)) — so the index tracks the material that
+carries weight rather than the material there is most of.
 
-The same value function drives the scheduler, which gives the whole system a
-coherence the site's version lacks: **the number you are shown and the queue you
-are given optimise the same objective.** A user who does their reviews moves the
-metric by construction, rather than by coincidence.
+### This index cannot be used to evaluate the scheduler
+
+The same quantity appears in two places: the scheduler in
+[`03.3`](03-scheduling.md#33-the-objective) *maximises* `Σᵢ vᵢ · R̃ᵢ`, and the
+index above *reports* it. An earlier version of this document called that
+coherence — "the number you are shown and the queue you are given optimise the
+same objective." That framing is wrong, and the error is worth naming precisely
+because it is so comfortable: **a metric a system directly maximises is not
+evidence that the system works.** Following the queue raises the index by
+construction, whether or not any knowledge was gained. It is Goodhart's law with
+a compliment attached.
+
+So the index is kept, and demoted. It is an **operational dashboard number** — a
+legitimate read on the state of the optimisation — and it is labelled as one.
+It is not an unbiased estimate of what the user knows.
+
+**The unbiased estimate comes from an audit set.** A sample of concepts drawn
+**uniformly** — not by value, not by due date — probed on a schedule the
+optimiser does not control and cannot see, excluded from the objective entirely.
+Audit results update nothing; they only measure. That sample is the honest
+retention figure, it carries real confidence intervals because its sampling
+frame is known, and because the scheduler cannot act on it, it is the only
+number in the system capable of saying the scheduler is not working.
+
+Two costs, stated: audit probes spend review budget on concepts the optimiser
+would not have chosen, so they are a deliberate tax on throughput; and a
+uniform sample over a ledger dominated by trivia will mostly probe trivia, so
+the audit needs to be stratified by value to say anything useful about
+load-bearing concepts — with each stratum reported separately rather than
+averaged back into one number, which would reintroduce the weighting problem the
+audit exists to avoid.
 
 ### Reporting
 
@@ -170,14 +199,16 @@ every metric here is gameable by construction. What can be done is to make gamin
 | Ledger | Attack | Constraint |
 |---|---|---|
 | Acquisition | Log volume; split concepts to multiply entries | Coverage has a denominator; the merge rule ([`01`](01-what-is-a-concept.md)) removes duplicate nodes |
-| Retention | Log only easy material; grade yourself generously | Value weighting demotes easy material; grading is LLM-judged against held-out probes ([`05`](05-measurement-and-probes.md)) |
+| Retention | Log only easy material; grade yourself generously | Demand weighting demotes unused material; grading is LLM-judged against held-out probes ([`05`](05-measurement-and-probes.md)); the audit set is sampled outside the optimiser |
 | Application | Assert applications that didn't happen | `artifact_ref` required; no referent, no event |
 
 None of these stops a determined user from lying to their own dashboard. The
 design goal is narrower and achievable: **no metric should be easier to move by
 gaming it than by doing the thing it measures.** The site's version fails that
-test on all three ledgers. This version passes it on Retention and Application,
-and on Acquisition only once a reference graph exists.
+test on all three ledgers. This version passes it on Application, passes it on
+Retention *only via the audit set* — the value-weighted index remains an
+optimisation target and should never be quoted as a measurement — and passes it
+on Acquisition only once a reference graph exists.
 
 ---
 
